@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="badge-si">
+                    <i class="bi bi-shield-check"></i>
+                    Pelayanan Digital Dukcapil
+                </span>
+
+                <h1>
+                    Aktivasi IKD
+                    <span>Kini Lebih Mudah</span>
+                </h1>
+
+                <p class="hero-text">
+
+                    Sistem Informasi Pelayanan Aktivasi
+                    Identitas Kependudukan Digital (IKD)
+                    untuk membantu masyarakat mendapatkan
+                    pelayanan yang lebih mudah dan teratur.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('daftar') }}"
+                       class="btn btn-primary-si">
+
+                        <i class="bi bi-person-plus"></i>
+                        Daftar Aktivasi IKD
+
+                    </a>
+
+
+                    <a href="{{ url_for('status') }}"
+                       class="btn btn-outline-si">
+
+                        <i class="bi bi-search"></i>
+                        Cek Status
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="hero-card">
+
+                    <div class="phone-preview">
+
+                        <div class="phone-header">
+                            <strong>SI-IKD</strong>
+                            <i class="bi bi-bell"></i>
+                        </div>
+
+                        <div class="phone-content">
+
+                            <div class="phone-icon">
+                                <i class="bi bi-person-vcard"></i>
+                            </div>
+
+                            <h4>
+                                Identitas Kependudukan Digital
+                            </h4>
+
+                            <p>
+                                Identitas digital Anda
+                                dalam satu aplikasi.
+                            </p>
+
+                            <div class="mini-info">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Mudah dan terpercaya
+                            </div>
+
+                            <div class="mini-info">
+                                <i class="bi bi-shield-check"></i>
+                                Pelayanan aman
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="row feature-row">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+
+                    <h5>Daftar Mudah</h5>
+
+                    <p>
+                        Isi data pelayanan
+                        melalui formulir digital.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-ticket-perforated"></i>
+                    </div>
+
+                    <h5>Nomor Antrean</h5>
+
+                    <p>
+                        Dapatkan nomor antrean
+                        setelah melakukan pendaftaran.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <h5>Cek Status</h5>
+
+                    <p>
+                        Pantau proses pelayanan
+                        menggunakan nomor antrean.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="info-section">
+
+    <div class="container">
+
+        <div class="info-box">
+
+            <div>
+
+                <span class="section-label">
+                    TENTANG SI-IKD
+                </span>
+
+                <h2>
+                    Apa itu IKD?
+                </h2>
+
+                <p>
+                    Identitas Kependudukan Digital merupakan
+                    identitas kependudukan dalam bentuk digital
+                    yang dapat diakses melalui perangkat elektronik.
+                </p>
+
+            </div>
+
+            <div class="info-icon-big">
+
+                <i class="bi bi-phone"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

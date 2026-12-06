@@ -1,0 +1,260 @@
+
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+    <div>
+        <span class="page-eyebrow">KONFIGURASI SISTEM</span>
+        <h1>Pengaturan</h1>
+        <p>Kelola informasi petugas dan pengaturan pelayanan SI-IKD.</p>
+    </div>
+</div>
+
+<!-- PROFIL PETUGAS -->
+
+<div class="settings-profile-card">
+
+    <div class="settings-profile-left">
+
+        <div class="settings-big-avatar">
+            <i class="bi bi-person"></i>
+        </div>
+
+        <div>
+            <span class="settings-label">PROFIL PETUGAS</span>
+            <h2>{{ petugas.nama }}</h2>
+            <p>{{ petugas.unit }}</p>
+        </div>
+
+    </div>
+
+    <div class="settings-profile-status">
+        <span class="status-dot"></span>
+        Aktif
+    </div>
+
+</div>
+
+
+<!-- GRID PENGATURAN -->
+
+<div class="settings-grid">
+
+    <!-- INFORMASI PETUGAS -->
+
+    <div class="settings-card">
+
+        <div class="settings-card-header">
+
+            <div class="settings-card-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+
+            <div>
+                <h3>Informasi Petugas</h3>
+                <p>Informasi akun petugas pelayanan.</p>
+            </div>
+
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST"
+              action="{{ url_for('pengaturan_petugas') }}">
+
+            <input type="hidden" name="form_type" value="profil">
+
+            <div class="settings-form">
+
+                <div class="settings-field">
+                    <label>Nama Petugas</label>
+                    <input
+                        type="text"
+                        name="nama"
+                        class="form-control"
+                        value="{{ petugas.nama }}"
+                        required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        value="{{ petugas.username }}"
+                        required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Unit Pelayanan</label>
+                    <input
+                        type="text"
+                        name="unit"
+                        class="form-control"
+                        value="{{ petugas.unit }}"
+                        required>
+                </div>
+
+                <div class="settings-field">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ petugas.email }}"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="settings-action">
+                <button type="submit" class="btn-save-settings">
+                    <i class="bi bi-check2"></i>
+                    Simpan Pengaturan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+    
+<!-- PENGATURAN PELAYANAN -->
+
+<div class="settings-card">
+
+    <div class="settings-card-header">
+
+        <div class="settings-card-icon">
+            <i class="bi bi-sliders"></i>
+        </div>
+
+        <div>
+            <h3>Pengaturan Pelayanan</h3>
+            <p>Konfigurasi dasar pelayanan IKD.</p>
+        </div>
+
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('pengaturan_petugas') }}">
+
+        <input type="hidden" name="form_type" value="pelayanan">
+
+        <div class="service-settings">
+
+            <div class="service-setting-item">
+                <div>
+                    <strong>Pelayanan Aktif</strong>
+                    <span>Terima pendaftaran masyarakat.</span>
+                </div>
+
+                <label class="form-check form-switch">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="pelayanan_aktif"
+                        value="1"
+                        {% if pengaturan and pengaturan.pelayanan_aktif %}checked{% endif %}>
+                </label>
+            </div>
+
+            <div class="service-setting-item">
+                <div>
+                    <strong>Antrean Online</strong>
+                    <span>Masyarakat dapat mengambil antrean.</span>
+                </div>
+
+                <label class="form-check form-switch">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="antrean_online"
+                        value="1"
+                        {% if pengaturan and pengaturan.antrean_online %}checked{% endif %}>
+                </label>
+            </div>
+
+            <div class="service-setting-item">
+                <div>
+                    <strong>Notifikasi Antrean</strong>
+                    <span>Tampilkan informasi status antrean.</span>
+                </div>
+
+                <label class="form-check form-switch">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="notifikasi_antrean"
+                        value="1"
+                        {% if pengaturan and pengaturan.notifikasi_antrean %}checked{% endif %}>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="settings-action">
+            <button type="submit" class="btn-save-settings">
+                <i class="bi bi-check2"></i>
+                Simpan Pengaturan Pelayanan
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+
+
+<div class="settings-card system-info-card">
+
+    <div class="settings-card-header">
+
+        <div class="settings-card-icon">
+            <i class="bi bi-info-circle"></i>
+        </div>
+
+        <div>
+            <h3>Informasi Sistem</h3>
+            <p>Informasi mengenai aplikasi SI-IKD.</p>
+        </div>
+
+    </div>
+
+    <div class="system-info-grid">
+
+        <div class="system-info-item">
+            <span>Nama Sistem</span>
+            <strong>SI-IKD</strong>
+        </div>
+
+        <div class="system-info-item">
+            <span>Versi Aplikasi</span>
+            <strong>1.0.0</strong>
+        </div>
+
+        <div class="system-info-item">
+            <span>Modul</span>
+            <strong>Pelayanan IKD</strong>
+        </div>
+
+        <div class="system-info-item">
+            <span>Status Sistem</span>
+            <strong class="system-online">
+                <span class="status-dot"></span>
+                Sistem Aktif
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

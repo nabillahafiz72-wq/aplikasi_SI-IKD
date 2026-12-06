@@ -1,0 +1,294 @@
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title detail-page-title">
+
+    <div>
+        <span class="page-eyebrow">DATA MASYARAKAT</span>
+        <h1>Detail Masyarakat</h1>
+        <p>Informasi lengkap data pendaftar pelayanan IKD.</p>
+    </div>
+
+    <a href="{{ url_for('detail_masyarakat') }}" class="btn-back-data">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
+
+</div>
+
+
+<!-- Informasi Utama -->
+<div class="detail-profile-card">
+
+    <div class="detail-profile-left">
+
+        <div class="detail-big-avatar">
+            {{ data.nama[0]|upper }}
+        </div>
+
+        <div>
+            <span class="detail-label">NAMA MASYARAKAT</span>
+
+            <h2>
+                {{ data.nama }}
+            </h2>
+
+            <span class="detail-queue-number">
+                {{ data.nomor_antrian }}
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="detail-profile-status">
+
+        {% if data.status == "Menunggu" %}
+
+            <span class="status-badge waiting">
+                Menunggu
+            </span>
+
+        {% elif data.status == "Diproses" %}
+
+            <span class="status-badge process">
+                Diproses
+            </span>
+
+        {% elif data.status == "Selesai" %}
+
+            <span class="status-badge success">
+                Selesai
+            </span>
+
+        {% endif %}
+
+        <span class="detail-status-text">
+            Status pelayanan
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- Data Pribadi -->
+<div class="detail-grid">
+
+    <div class="petugas-card detail-card">
+
+        <div class="petugas-card-header">
+            <div>
+                <h2>Data Pribadi</h2>
+                <p>Informasi identitas masyarakat.</p>
+            </div>
+        </div>
+
+
+        <div class="detail-information">
+
+            <div class="detail-item">
+                <span>NIK</span>
+
+                <strong>
+                    {{ data.nik[:6] }}**********
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Nama Lengkap</span>
+
+                <strong>
+                    {{ data.nama }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Tanggal Lahir</span>
+
+                <strong>
+                    {{ data.tanggal_lahir.strftime('%d %B %Y') }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Nomor Handphone</span>
+
+                <strong>
+                    {{ data.no_hp }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Email</span>
+
+                <strong>
+                    {{ data.email }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Data Permohonan -->
+    <div class="petugas-card detail-card">
+
+        <div class="petugas-card-header">
+            <div>
+                <h2>Data Permohonan</h2>
+                <p>Informasi pendaftaran pelayanan IKD.</p>
+            </div>
+        </div>
+
+
+        <div class="detail-information">
+
+            <div class="detail-item">
+                <span>Nomor Antrean</span>
+
+                <strong class="detail-highlight">
+                    {{ data.nomor_antrian }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Jenis Permohonan</span>
+
+                <strong>
+                    {{ data.jenis_permohonan }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Tanggal Pendaftaran</span>
+
+                <strong>
+                    {{ data.tanggal_daftar.strftime('%d %B %Y') }}
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Waktu Pendaftaran</span>
+
+                <strong>
+                    {{ data.waktu_daftar }} WIB
+                </strong>
+            </div>
+
+
+            <div class="detail-item">
+                <span>Status</span>
+
+                <strong>
+
+                    {% if data.status == "Menunggu" %}
+
+                        <span class="status-badge waiting">
+                            Menunggu
+                        </span>
+
+                    {% elif data.status == "Diproses" %}
+
+                        <span class="status-badge process">
+                            Diproses
+                        </span>
+
+                    {% elif data.status == "Selesai" %}
+
+                        <span class="status-badge success">
+                            Selesai
+                        </span>
+
+                    {% endif %}
+
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Catatan -->
+<div class="petugas-card detail-note-card">
+
+    <div class="detail-note-icon">
+        <i class="bi bi-info-circle"></i>
+    </div>
+
+    <div>
+        <strong>Catatan Pelayanan</strong>
+
+        <p>
+            Pastikan data masyarakat telah sesuai sebelum proses
+            aktivasi IKD dilakukan.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Action -->
+<div class="detail-action-card">
+
+    <div>
+        <span class="detail-action-label">
+            SIAP UNTUK DIPROSES?
+        </span>
+
+        <h3>
+            Mulai proses pelayanan masyarakat
+        </h3>
+
+        <p>
+            Pastikan seluruh data telah diverifikasi sebelum melanjutkan.
+        </p>
+    </div>
+
+
+    {% if data.status == "Diproses" %}
+
+        <form method="POST"
+              action="{{ url_for('proses_pelayanan', id=data.id) }}">
+
+            <button
+                type="submit"
+                class="btn-process-detail">
+
+                <i class="bi bi-check2-circle"></i>
+
+                Selesaikan Pelayanan
+
+            </button>
+
+        </form>
+
+    {% elif data.status == "Menunggu" %}
+
+        <span class="detail-action-label">
+            Antrean belum dipanggil
+        </span>
+
+    {% elif data.status == "Selesai" %}
+
+        <span class="detail-action-label">
+            Pelayanan telah selesai
+        </span>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

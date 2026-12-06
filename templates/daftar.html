@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="container">
+
+        <div class="page-title">
+
+            <span class="section-label">
+                PENDAFTARAN
+            </span>
+
+            <h1>
+                Aktivasi IKD
+            </h1>
+
+            <p>
+                Silakan isi data untuk melakukan
+                pendaftaran aktivasi IKD.
+            </p>
+
+        </div>
+
+        <div class="form-card">
+            
+            {% if error %}
+
+                <div class="alert alert-danger mb-3">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ error }}
+                </div>
+
+                {% endif %}
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label>NIK</label>
+
+                    <input
+                        type="text"
+                        name="nik"
+                        class="form-control"
+                        placeholder="Masukkan 16 digit NIK"
+                        maxlength="16"
+                        required
+                    >
+                </div>
+
+                
+
+
+                <div class="mb-3">
+                    <label>Nama Lengkap</label>
+
+                    <input
+                        type="text"
+                        name="nama"
+                        class="form-control"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+
+                <div class="mb-3">
+                    <label>Tanggal Lahir</label>
+
+                    <input
+                        type="date"
+                        name="tanggal_lahir"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+
+                <div class="mb-3">
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="nama@email.com"
+                        required
+                    >
+                </div>
+
+
+                <div class="mb-3">
+                    <label>Nomor HP</label>
+
+                    <input
+                        type="text"
+                        name="no_hp"
+                        class="form-control"
+                        placeholder="08xxxxxxxxxx"
+                        required
+                    >
+                </div>
+
+
+                <div class="mb-4">
+                    <label>Jenis Permohonan</label>
+
+                    <select
+                        name="jenis_permohonan"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Pilih jenis permohonan
+                        </option>
+
+                        <option value="Aktivasi Baru">
+                            Aktivasi Baru
+                        </option>
+
+                        <option value="Aktivasi Ulang">
+                            Aktivasi Ulang
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary-si w-100"
+                >
+
+                    Lanjutkan
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

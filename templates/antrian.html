@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="queue-section">
+
+    <div class="container">
+
+        <div class="queue-card">
+
+            <div class="success-icon">
+
+                <i class="bi bi-check-lg"></i>
+
+            </div>
+
+            <span class="section-label">
+                PENDAFTARAN BERHASIL
+            </span>
+
+            <h1>
+                Nomor Antrean Anda
+            </h1>
+
+            <div class="queue-number">
+
+                {{ nomor_antrian }}
+
+            </div>
+
+            <p class="queue-name">
+
+                Halo, <strong>{{ nama }}</strong>
+
+            </p>
+
+
+            <div class="queue-info">
+
+                <div>
+                    <i class="bi bi-calendar3"></i>
+
+                    <span>
+                        {{ tanggal_daftar }}
+                    </span>
+                </div>
+
+                <div>
+                    <i class="bi bi-clock"></i>
+
+                    <span>
+                        {{ waktu_daftar }}
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="status-waiting">
+
+                <i class="bi bi-hourglass-split"></i>
+
+                Menunggu Dipanggil
+
+            </div>
+
+
+            <p class="queue-description">
+
+                Silakan menunggu hingga nomor antrean
+                Anda dipanggil oleh petugas.
+
+            </p>
+
+
+            <a href="{{ url_for('status') }}"
+               class="btn btn-primary-si">
+
+                <i class="bi bi-search"></i>
+                Cek Status
+
+            </a>
+
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-light-si">
+
+                Kembali ke Beranda
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

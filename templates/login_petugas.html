@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="container">
+
+        <div class="login-wrapper">
+
+            <div class="login-card">
+
+                <div class="login-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <div class="login-header">
+
+                    <span class="section-label">
+                        AKSES PETUGAS
+                    </span>
+
+                    <h1>
+                        Login Petugas
+                    </h1>
+
+                    <p>
+                        Masuk untuk mengakses dashboard
+                        pelayanan SI-IKD.
+                    </p>
+
+                </div>
+
+
+                <form method="POST" action="{{ url_for('login_petugas') }}">
+
+    <div class="mb-3">
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Masukkan username"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+
+        <div class="input-icon">
+            <i class="bi bi-lock"></i>
+
+            <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Masukkan password"
+                required
+            >
+        </div>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <button type="submit" class="btn-primary-si login-button">
+        Masuk
+    </button>
+
+</form>
+
+
+                <div class="login-footer">
+
+                    <a href="{{ url_for('index') }}">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Kembali ke SI-IKD
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

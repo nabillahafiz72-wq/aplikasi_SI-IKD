@@ -1,0 +1,233 @@
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+
+    <span class="section-label">
+        PANEL PETUGAS
+    </span>
+
+    <h1>
+        Dashboard
+    </h1>
+
+    <p>
+        Selamat datang kembali. Pantau pelayanan IKD hari ini.
+    </p>
+
+</div>
+
+
+<!-- STATISTIK -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <small>
+                Total Pendaftar Hari Ini
+            </small>
+
+            <h3>
+                {{ total }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+
+            <small>
+                Menunggu
+            </small>
+
+            <h3>
+                {{ menunggu }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-person-workspace"></i>
+            </div>
+
+            <small>
+                Sedang Diproses
+            </small>
+
+            <h3>
+                {{ diproses }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <small>
+                Selesai
+            </small>
+
+            <h3>
+                {{ selesai }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ANTREAN -->
+
+<div class="petugas-card">
+
+    <div class="petugas-card-header">
+
+        <div>
+
+            <span class="section-label">
+                PELAYANAN HARI INI
+            </span>
+
+            <h5 class="mt-1">
+                Daftar Antrean
+            </h5>
+
+        </div>
+
+        <a href="{{ url_for('antrean_petugas') }}"
+           class="btn btn-primary-si btn-sm">
+
+            Lihat Semua
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table queue-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+
+                    <th>Nomor Antrean</th>
+
+                    <th>Nama</th>
+
+                    <th>Jenis Permohonan</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+    {% for item in data_antrean %}
+
+    <tr>
+
+        <td>
+            {{ loop.index }}
+        </td>
+
+        <td>
+            <strong>
+                {{ item.nomor_antrian }}
+            </strong>
+        </td>
+
+        <td>
+            {{ item.nama }}
+        </td>
+
+        <td>
+            {{ item.jenis_permohonan }}
+        </td>
+
+        <td>
+
+            {% if item.status == "Menunggu" %}
+
+                <span class="status-badge waiting">
+                    Menunggu
+                </span>
+
+            {% elif item.status == "Diproses" %}
+
+                <span class="status-badge process">
+                    Diproses
+                </span>
+
+            {% elif item.status == "Selesai" %}
+
+                <span class="status-badge success">
+                    Selesai
+                </span>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% else %}
+
+    <tr>
+
+        <td colspan="5" class="text-center">
+            Belum ada data antrean.
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,308 @@
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+
+    <div>
+        <span class="page-eyebrow">DATA MASYARAKAT</span>
+
+        <h1>Data Masyarakat</h1>
+
+        <p>
+            Kelola data masyarakat yang melakukan pelayanan IKD.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     SEARCH
+========================================== -->
+
+<div class="search-masyarakat-card">
+
+    <form
+        method="GET"
+        action="{{ url_for('detail_masyarakat') }}"
+        class="search-masyarakat"
+    >
+
+        <div class="search-input-wrapper">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                name="keyword"
+                value="{{ request.args.get('keyword', '') }}"
+                placeholder="Cari nama atau NIK..."
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn-search-masyarakat"
+        >
+            Cari
+        </button>
+
+    </form>
+
+</div>
+
+
+
+<!-- ==========================================
+     DATA PENDAFTAR
+========================================== -->
+
+<div class="petugas-card masyarakat-card">
+
+    <div class="petugas-card-header masyarakat-header">
+
+        <div>
+
+            <h2>Data Pendaftar</h2>
+
+            <p>
+                Daftar masyarakat yang telah melakukan pendaftaran IKD.
+            </p>
+
+        </div>
+
+
+        <div class="data-total">
+
+            <strong>
+                {{ data_masyarakat|length }}
+            </strong>
+
+            <span>
+                Data
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         TABLE
+    ========================================== -->
+
+    <div class="table-responsive">
+
+        <table class="masyarakat-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>NIK</th>
+
+                    <th>Nama</th>
+
+                    <th>Jenis Permohonan</th>
+
+                    <th>Tanggal Daftar</th>
+
+                    <th>Status</th>
+
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in data_masyarakat %}
+
+                <tr>
+
+                    <!-- NIK -->
+
+                    <td>
+
+                        <span class="nik-text">
+
+                            {{ item.nik[:6] }}**********
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- NAMA -->
+
+                    <td>
+
+                        <div class="queue-name">
+
+                            <div class="table-avatar">
+
+                                {{ item.nama[0]|upper }}
+
+                            </div>
+
+
+                            <strong>
+
+                                {{ item.nama }}
+
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- JENIS PERMOHONAN -->
+
+                    <td>
+
+                        {{ item.jenis_permohonan }}
+
+                    </td>
+
+
+
+                    <!-- TANGGAL DAFTAR -->
+
+                    <td>
+
+                        {{ item.tanggal_daftar }}
+
+                    </td>
+
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if item.status == "Menunggu" %}
+
+                            <span class="status-badge waiting">
+
+                                Menunggu
+
+                            </span>
+
+
+                        {% elif item.status == "Diproses" %}
+
+                            <span class="status-badge process">
+
+                                Diproses
+
+                            </span>
+
+
+                        {% elif item.status == "Selesai" %}
+
+                            <span class="status-badge success">
+
+                                Selesai
+
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="status-badge">
+
+                                {{ item.status }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+
+                    <!-- DETAIL -->
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('detail_data_masyarakat', id=item.id) }}"
+                            class="btn-detail"
+                        >
+
+                            Lihat Detail
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        style="text-align: center; padding: 40px;"
+                    >
+
+                        <i
+                            class="bi bi-inbox"
+                            style="font-size: 32px;"
+                        >
+                        </i>
+
+
+                        <div style="margin-top: 10px;">
+
+                            Belum ada data masyarakat.
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <div class="masyarakat-footer">
+
+        <span>
+
+            Menampilkan
+            <strong>{{ data_masyarakat|length }}</strong>
+            data masyarakat
+
+        </span>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

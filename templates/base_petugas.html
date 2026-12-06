@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        SI-IKD | Panel Petugas
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="petugas-body">
+
+
+<div class="petugas-layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="petugas-sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="sidebar-logo">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+
+            <div>
+                <strong>SI-IKD</strong>
+
+                <small>
+                    Panel Petugas
+                </small>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('dashboard_petugas') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-grid-1x2"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('antrean_petugas') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-ticket-perforated"></i>
+
+                <span>Antrean</span>
+
+            </a>
+
+
+            <a href="{{ url_for('detail_masyarakat') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-people"></i>
+
+                <span>Data Masyarakat</span>
+
+            </a>
+
+
+            <a href="{{ url_for('riwayat_pelayanan') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-clock-history"></i>
+
+                <span>Riwayat Pelayanan</span>
+
+            </a>
+
+
+            <a href="{{ url_for('laporan_pelayanan') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-bar-chart"></i>
+
+                <span>Laporan</span>
+
+            </a>
+
+
+            <a href="{{ url_for('pengaturan_petugas') }}"
+               class="sidebar-link">
+
+                <i class="bi bi-gear"></i>
+
+                <span>Pengaturan</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('index') }}"
+               class="sidebar-link logout-link">
+
+                <i class="bi bi-box-arrow-left"></i>
+
+                <span>Kembali ke SI-IKD</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="petugas-main">
+
+
+        
+<!-- TOPBAR -->
+
+<header class="petugas-topbar">
+
+    <div>
+        <button class="mobile-menu-btn">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <div class="petugas-profile">
+
+        <div class="profile-avatar">
+            <i class="bi bi-person"></i>
+        </div>
+
+        <div>
+            <strong>{{ session.get('petugas_nama', 'Petugas') }}</strong>
+            <small>{{ session.get('petugas_unit', 'Pelayanan IKD') }}</small>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="petugas-content">
+
+            {% block petugas_content %}
+            {% endblock %}
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuBtn = document.querySelector(".mobile-menu-btn");
+    const sidebar = document.querySelector(".petugas-sidebar");
+
+    menuBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+    });
+});
+</script>
+
+
+</body>
+
+</html>

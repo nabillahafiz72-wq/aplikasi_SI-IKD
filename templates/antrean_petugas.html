@@ -1,0 +1,285 @@
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+    <div>
+        <span class="page-eyebrow">PELAYANAN HARI INI</span>
+        <h1>Antrean Pelayanan</h1>
+        <p>Kelola dan panggil antrean masyarakat hari ini.</p>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     ANTREAN SEKARANG
+========================================== -->
+
+<div class="current-queue-card">
+
+    <div class="current-queue-info">
+
+        <span class="current-queue-label">
+            ANTREAN SEKARANG
+        </span>
+
+        {% if antrean_diproses %}
+
+            <div class="current-queue-number">
+                {{ antrean_diproses.nomor_antrian }}
+            </div>
+
+            <div class="current-queue-person">
+
+                <div class="queue-person-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ antrean_diproses.nama }}
+                    </strong>
+
+                    <span>
+                        {{ antrean_diproses.jenis_permohonan }}
+                    </span>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="current-queue-number">
+                ---
+            </div>
+
+            <div class="current-queue-person">
+
+                <div class="queue-person-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        Belum ada antrean
+                    </strong>
+
+                    <span>
+                        Belum ada masyarakat yang sedang diproses
+                    </span>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="current-queue-action">
+
+        {% if antrean_diproses %}
+
+            <span class="queue-status-label">
+                <i class="bi bi-circle-fill"></i>
+                Sedang Diproses
+            </span>
+
+            <button class="btn-recall" type="button">
+                <i class="bi bi-volume-up"></i>
+                Panggil Ulang
+            </button>
+
+        {% else %}
+
+            <span class="queue-status-label">
+                <i class="bi bi-circle-fill"></i>
+                Tidak Ada Antrean
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     ANTREAN BERIKUTNYA
+========================================== -->
+
+<div class="petugas-card queue-card">
+
+    <div class="petugas-card-header queue-header">
+
+        <div>
+            <h2>Antrean Berikutnya</h2>
+            <p>Daftar masyarakat yang menunggu pelayanan.</p>
+        </div>
+
+        <div class="queue-count">
+
+            <strong>
+                {{ antrean_menunggu|length }}
+            </strong>
+
+            <span>
+                Menunggu
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="queue-table">
+
+            <thead>
+
+                <tr>
+                    <th>No. Antrean</th>
+                    <th>Nama</th>
+                    <th>Jenis Permohonan</th>
+                    <th>Waktu Daftar</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in antrean_menunggu %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="queue-number-small">
+                            {{ item.nomor_antrian }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="queue-name">
+
+                            <div class="table-avatar">
+                                {{ item.nama[0]|upper }}
+                            </div>
+
+                            <strong>
+                                {{ item.nama }}
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        {{ item.jenis_permohonan }}
+                    </td>
+
+
+                    <td>
+                        {{ item.waktu_daftar }} WIB
+                    </td>
+
+
+                    <td>
+
+                        <span class="status-badge waiting">
+                            Menunggu
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="5" style="text-align: center; padding: 30px;">
+
+                        <i class="bi bi-inbox"
+                           style="font-size: 28px;">
+                        </i>
+
+                        <div style="margin-top: 8px;">
+                            Belum ada antrean yang menunggu.
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         TOMBOL PANGGIL ANTREAN
+    ========================================== -->
+
+    <div class="next-queue-action">
+
+        {% if antrean_menunggu %}
+
+        <form method="POST"
+              action="{{ url_for('panggil_antrean') }}">
+
+            <button
+                type="submit"
+                class="btn-call-next">
+
+                <i class="bi bi-megaphone"></i>
+
+                Panggil Antrean Berikutnya
+
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <button
+            type="button"
+            class="btn-call-next"
+            disabled>
+
+            <i class="bi bi-megaphone"></i>
+
+            Tidak Ada Antrean
+
+        </button>
+
+        {% endif %}
+
+
+        <p>
+
+            <i class="bi bi-info-circle"></i>
+
+            Pastikan masyarakat sudah siap sebelum memanggil antrean.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

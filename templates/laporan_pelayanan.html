@@ -1,0 +1,333 @@
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+    <div>
+        <span class="page-eyebrow">LAPORAN PELAYANAN</span>
+        <h1>Laporan Pelayanan</h1>
+        <p>Ringkasan dan rekap pelayanan IKD pada periode tertentu.</p>
+    </div>
+
+    <a href="{{ url_for('export_laporan',
+    tanggal_mulai=tanggal_mulai,
+    tanggal_selesai=tanggal_selesai) }}"
+   class="btn-export-laporan"
+   style="text-decoration: none;">
+
+    <i class="bi bi-download"></i>
+    Export Laporan
+
+</a>
+</div>
+
+
+<!-- FILTER PERIODE -->
+
+
+<form method="GET" action="{{ url_for('laporan_pelayanan') }}"
+      class="laporan-filter-form">
+
+    <div class="laporan-filter-field">
+        <label>Dari</label>
+        <input type="date"
+               name="tanggal_mulai"
+               class="form-control"
+               value="{{ tanggal_mulai }}">
+    </div>
+
+    <div class="laporan-filter-field">
+        <label>Sampai</label>
+        <input type="date"
+               name="tanggal_selesai"
+               class="form-control"
+               value="{{ tanggal_selesai }}">
+    </div>
+
+    <button type="submit" class="btn-tampilkan-laporan">
+        <i class="bi bi-search"></i>
+        Tampilkan
+    </button>
+
+</form>
+
+
+
+<!-- STATISTIK -->
+
+<div class="laporan-stat-grid">
+
+    <div class="laporan-stat-card">
+        <div class="laporan-stat-icon">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <span>Total Pelayanan</span>
+            <strong>{{ total }}</strong>
+            <small>Pelayanan tercatat</small>
+        </div>
+    </div>
+
+
+    <div class="laporan-stat-card">
+        <div class="laporan-stat-icon">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+            <span>Pelayanan Selesai</span>
+            <strong>{{ selesai }}</strong>
+            <small>Berhasil dilayani</small>
+        </div>
+    </div>
+
+
+    <div class="laporan-stat-card">
+        <div class="laporan-stat-icon">
+            <i class="bi bi-arrow-repeat"></i>
+        </div>
+
+        <div>
+            <span>Aktivasi Baru</span>
+            <strong>{{ aktivasi_baru }}</strong>
+
+            <div class="service-progress">
+                <div class="service-progress-fill"
+                    style="width: {{ persentase_baru }}%;">
+                </div>
+            </div>
+        <small>{{ persentase_baru }}% dari total pelayanan</small>
+        </div>
+    </div>
+
+
+    <div class="laporan-stat-card">
+        <div class="laporan-stat-icon">
+            <i class="bi bi-person-vcard"></i>
+        </div>
+
+        <div>
+            <span>Aktivasi Ulang</span>
+            <strong>{{ aktivasi_ulang }}</strong>
+            <div class="service-progress">
+                <div class="service-progress-fill"
+                    style="width: {{ persentase_ulang }}%;">
+                </div>
+            </div>
+            <small>{{ persentase_ulang }}% dari total pelayanan</small>
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- GRAFIK + REKAP -->
+
+<div class="laporan-main-grid">
+
+    <!-- GRAFIK -->
+    <div class="laporan-chart-card">
+
+        <div class="laporan-card-heading">
+            <div>
+                <h3>Jumlah Pelayanan</h3>
+                <p>Rekap pelayanan berdasarkan hari.</p>
+            </div>
+
+            <span class="laporan-period-label">
+                {% if tanggal_mulai or tanggal_selesai %}
+                    {{ tanggal_mulai or 'Awal' }} -
+                    {{ tanggal_selesai or 'Sekarang' }}
+                {% else %}
+                    Semua Periode
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="fake-chart">
+
+            <div class="chart-y-labels">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+                <span>0%</span>
+            </div>
+
+            <div class="chart-area">
+
+                <div class="chart-grid-line"></div>
+                <div class="chart-grid-line"></div>
+                <div class="chart-grid-line"></div>
+                <div class="chart-grid-line"></div>
+                <div class="chart-grid-line"></div>
+
+                <div class="chart-bars">
+
+                    {% for item in grafik_harian %}
+
+                    <div class="chart-column">
+
+                        <div class="chart-bar"
+                             style="height: {{ item.persentase }}%;"
+                             title="{{ item.total }} pelayanan">
+                        </div>
+
+                        <span>{{ item.total }}</span>
+
+                    </div>
+
+                    {% else %}
+
+                    <p style="text-align:center; width:100%;">
+                        Belum ada data grafik.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="chart-x-labels">
+                    {% for item in grafik_harian %}
+                        <span>{{ item.tanggal_label }}</span>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- AKHIR KARTU GRAFIK -->
+
+
+    <!-- REKAP JENIS -->
+    <div class="service-summary-card">
+
+        <div class="laporan-card-heading">
+            <div>
+                <h3>Jenis Pelayanan</h3>
+                <p>Rekap berdasarkan jenis aktivasi.</p>
+            </div>
+        </div>
+
+        <div class="service-summary">
+
+            <div class="service-summary-item">
+
+                <div class="service-summary-top">
+                    <span>Aktivasi Baru</span>
+                    <strong>{{ aktivasi_baru }}</strong>
+                </div>
+
+                <div class="service-progress">
+                    <div class="service-progress-fill"
+                         style="width: {{ persentase_baru }}%;">
+                    </div>
+                </div>
+
+                <small>{{ persentase_baru }}% dari total pelayanan</small>
+
+            </div>
+
+            <div class="service-summary-item">
+
+                <div class="service-summary-top">
+                    <span>Aktivasi Ulang</span>
+                    <strong>{{ aktivasi_ulang }}</strong>
+                </div>
+
+                <div class="service-progress">
+                    <div class="service-progress-fill"
+                         style="width: {{ persentase_ulang }}%;">
+                    </div>
+                </div>
+
+                <small>{{ persentase_ulang }}% dari total pelayanan</small>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- AKHIR REKAP JENIS -->
+
+</div>
+<!-- AKHIR LAPORAN MAIN GRID -->
+
+
+<!-- REKAP HARIAN -->
+
+<div class="laporan-table-card">
+
+    <div class="laporan-table-header">
+
+        <div>
+            <h3>Rekap Pelayanan Harian</h3>
+            <p>Ringkasan pelayanan berdasarkan tanggal.</p>
+        </div>
+
+        <span class="laporan-data-count">
+            {{ rekap_harian|length }} Hari
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="laporan-table">
+
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Total</th>
+                    <th>Aktivasi Baru</th>
+                    <th>Aktivasi Ulang</th>
+                    <th>Selesai</th>
+                </tr>
+            </thead>
+
+           
+<tbody>
+
+    {% for item in rekap_harian %}
+
+    <tr>
+        <td>{{ item.label }}</td>
+
+        <td><strong>{{ item.total }}</strong></td>
+
+        <td>{{ item.aktivasi_baru or 0 }}</td>
+
+        <td>{{ item.aktivasi_ulang or 0 }}</td>
+
+        <td>
+            <span class="status-badge success">
+                {{ item.selesai or 0 }} Selesai
+            </span>
+        </td>
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="5" style="text-align:center; padding:30px;">
+            Belum ada data pelayanan.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</tbody>
+
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

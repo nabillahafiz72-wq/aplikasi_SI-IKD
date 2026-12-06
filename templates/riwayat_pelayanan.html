@@ -1,0 +1,107 @@
+
+{% extends "base_petugas.html" %}
+
+{% block petugas_content %}
+
+<div class="petugas-page-title">
+    <div>
+        <span class="page-eyebrow">REKAM PELAYANAN</span>
+        <h1>Riwayat Pelayanan</h1>
+        <p>Melihat riwayat pelayanan IKD yang telah dilakukan.</p>
+    </div>
+</div>
+
+<div class="riwayat-card">
+
+    <div class="riwayat-card-header">
+        <div>
+            <h3>Riwayat Pelayanan</h3>
+            <p>Data pelayanan yang telah selesai diproses.</p>
+        </div>
+
+        <div class="riwayat-total">
+            <strong>{{ riwayat|length }}</strong>
+            <span>Riwayat</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="riwayat-table">
+
+            <thead>
+                <tr>
+                    <th>Antrean</th>
+                    <th>Nama</th>
+                    <th>Jenis Pelayanan</th>
+                    <th>Petugas</th>
+                    <th>Waktu</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in riwayat %}
+
+                <tr>
+                    <td>
+                        <span class="riwayat-number">
+                            {{ item.nomor_antrian }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="riwayat-person">
+                            <div class="riwayat-avatar">
+                                {{ item.nama[0]|upper }}
+                            </div>
+
+                            <strong>{{ item.nama }}</strong>
+                        </div>
+                    </td>
+
+                    <td>
+                        {{ item.jenis_permohonan }}
+                    </td>
+
+                    <td>
+                        {{ item.petugas }}
+                    </td>
+
+                    <td>
+                        <div class="riwayat-time">
+                            <strong>
+                                {{ item.tanggal.strftime('%d-%m-%Y') if item.tanggal else '-' }}
+                            </strong>
+
+                            <span>{{ item.waktu }}</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="status-badge success">
+                            {{ item.status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" style="text-align:center; padding:30px;">
+                        Belum ada riwayat pelayanan.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

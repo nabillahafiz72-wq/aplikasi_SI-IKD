@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="status-section">
+
+    <div class="container">
+
+        <div class="page-title">
+
+            <span class="section-label">
+                CEK STATUS
+            </span>
+
+            <h1>
+                Cek Status Pelayanan IKD
+            </h1>
+
+            <p>
+                Masukkan NIK atau nomor antrean
+                untuk melihat status pelayanan.
+            </p>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <form method="POST" class="search-box">
+
+                <input type="text"
+                       name="keyword"
+                       class="form-control"
+                       placeholder="Masukkan NIK atau Nomor Antrean"
+                       value="{{ request.form.get('keyword', '') }}">
+
+                <button type="submit" class="btn btn-primary-si">
+
+                    <i class="bi bi-search"></i>
+                    Cari
+
+                </button>
+
+            </form>
+
+
+            {% if error %}
+
+                <div class="alert alert-danger mt-3">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if data %}
+
+                <div class="status-result">
+
+                    <div class="citizen-header">
+
+                        <div class="citizen-avatar">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                {{ data.nama }}
+                            </h4>
+
+                            <span>
+                                {{ data.nomor_antrian }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="citizen-data">
+
+                        <div>
+
+                            <span>NIK</span>
+
+                            <strong>
+                                {{ data.nik[:6] }}**********
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Nomor Antrean</span>
+
+                            <strong>
+                                {{ data.nomor_antrian }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Jenis Permohonan</span>
+
+                            <strong>
+                                {{ data.jenis_permohonan }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline">
+
+
+                        <!-- PENDAFTARAN -->
+
+                        <div class="timeline-item done">
+
+                            <div class="timeline-icon">
+
+                                <i class="bi bi-check"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Pendaftaran
+                                </strong>
+
+                                <small>
+                                    Data berhasil didaftarkan
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- MENUNGGU -->
+
+                        <div class="timeline-item
+                            {% if data.status == 'Menunggu' %}active{% endif %}
+                            {% if data.status in ['Diproses', 'Selesai'] %}done{% endif %}">
+
+                            <div class="timeline-icon">
+
+                                {% if data.status in ['Diproses', 'Selesai'] %}
+
+                                    <i class="bi bi-check"></i>
+
+                                {% else %}
+
+                                    <i class="bi bi-hourglass-split"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Menunggu Dipanggil
+                                </strong>
+
+                                {% if data.status == 'Menunggu' %}
+
+                                    <small>
+                                        Menunggu giliran pelayanan
+                                    </small>
+
+                                {% else %}
+
+                                    <small>
+                                        Sudah melewati tahap antrean
+                                    </small>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- DIPROSES -->
+
+                        <div class="timeline-item
+                            {% if data.status == 'Diproses' %}active{% endif %}
+                            {% if data.status == 'Selesai' %}done{% endif %}">
+
+                            <div class="timeline-icon">
+
+                                {% if data.status == 'Selesai' %}
+
+                                    <i class="bi bi-check"></i>
+
+                                {% else %}
+
+                                    <i class="bi bi-person-check"></i>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Diproses
+                                </strong>
+
+                                {% if data.status == 'Diproses' %}
+
+                                    <small>
+                                        Sedang diproses oleh petugas
+                                    </small>
+
+                                {% elif data.status == 'Selesai' %}
+
+                                    <small>
+                                        Pelayanan telah diproses
+                                    </small>
+
+                                {% else %}
+
+                                    <small>
+                                        Belum diproses
+                                    </small>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SELESAI -->
+
+                        <div class="timeline-item
+                            {% if data.status == 'Selesai' %}active{% endif %}">
+
+                            <div class="timeline-icon">
+
+                                <i class="bi bi-check-circle"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Selesai
+                                </strong>
+
+                                {% if data.status == 'Selesai' %}
+
+                                    <small>
+                                        Pelayanan selesai
+                                    </small>
+
+                                {% else %}
+
+                                    <small>
+                                        Belum selesai
+                                    </small>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
